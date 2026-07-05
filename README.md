@@ -51,7 +51,7 @@ Build the **Users tab** under `/admin` so administrators can view, search, and m
 - Removing a user must show a confirmation dialog, then **optimistically remove the row** from the UI and roll back if the API call fails
 - [Bonus] Add **cursor-based pagination** — not offset — to the users table
 
----
+---   
 
 ## How We Evaluate
 

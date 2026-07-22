@@ -2,7 +2,7 @@
 
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Shield, Crown, Loader2, UserPlus } from 'lucide-react';
+import { ArrowRight, Shield, Crown, Loader2, UserPlus, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { isSuperadmin } from '@/lib/rbac';
@@ -32,6 +32,14 @@ export default function AdminHubPage() {
   const isSuperadminUser = userProfile ? isSuperadmin(userProfile) : false;
 
   const features = [
+    {
+      title: 'Users',
+      description: 'View, search and manage the people in your organization.',
+      icon: Users,
+      href: '/admin/users',
+      color: 'text-blue-600 bg-blue-500/10',
+      show: isSuperadminUser || hasPermission(Permission.MANAGE_USER_ROLES),
+    },
     {
       title: 'User Management',
       description: 'Manage roles, permissions, and user assignments across departments.',
